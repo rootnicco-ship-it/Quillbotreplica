@@ -1,0 +1,87 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+
+/* Wordloom design tokens */
+@theme {
+  --color-paper: #f5f6fa;
+  --color-surface: #ffffff;
+  --color-ink: #151935;
+  --color-ink-soft: #4b5172;
+  --color-ink-faint: #8288a6;
+  --color-line: #e1e4ef;
+  --color-line-strong: #c9cee0;
+  --color-cobalt: #2f45e0;
+  --color-cobalt-dark: #2033b5;
+  --color-cobalt-wash: #edf0ff;
+  --color-saffron: #f2a516;
+  --color-saffron-wash: #fff3d6;
+  --color-moss: #1d8a5f;
+  --color-moss-wash: #e4f5ec;
+  --color-ember: #cf3249;
+  --color-ember-wash: #fde9ec;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", var(--font-geist-sans), ui-sans-serif, sans-serif;
+
+  --radius-field: 14px;
+  --radius-panel: 20px;
+
+  --shadow-panel: 0 1px 2px rgb(21 25 53 / 0.04), 0 8px 24px -12px rgb(21 25 53 / 0.12);
+  --shadow-lift: 0 18px 48px -20px rgb(47 69 224 / 0.35);
+
+  --animate-weave: weave 1.1s ease-in-out infinite;
+  --animate-rise: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes weave {
+    0%, 100% { transform: translateY(0); opacity: 0.35; }
+    50% { transform: translateY(-5px); opacity: 1; }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cobalt);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-saffron-wash);
+}
+
+textarea {
+  scrollbar-width: thin;
+}
+
+/* Changed words in rewritten text */
+.thread-mark {
+  background-image: linear-gradient(transparent 62%, var(--color-saffron-wash) 62%);
+  border-bottom: 2px solid var(--color-saffron);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
